@@ -1,0 +1,310 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background: #fff6e4;
+    color: #1a1204;
+    font-family: "Segoe UI", system-ui, sans-serif;
+  }
+
+  .dark body {
+    background: #12060e;
+    color: #fff8ea;
+  }
+}
+
+.poster {
+  font-family: Impact, "Arial Black", sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+
+.hero-screen {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 7rem 1.25rem 3rem;
+  color: #fff;
+  background:
+    linear-gradient(180deg, rgba(40, 0, 20, 0.42), rgba(12, 0, 8, 0.68)),
+    url("/hero.jpg") center / cover;
+}
+
+.sticker {
+  background: #ffe14a;
+  color: #1a1204;
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 4px 8px;
+  transform: rotate(-2deg);
+}
+
+.sticker-line {
+  border: 1.5px solid #fff;
+  color: #fff;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+}
+
+.catch-mark {
+  background: #ffe14a;
+  color: #1a1204;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.flip-card {
+  height: 400px;
+  perspective: 1200px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .flip-card:hover .flip-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+.flip-card.is-flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 2px solid #1a1204;
+}
+
+.dark .flip-face {
+  background: #1c0c16;
+  border-color: rgba(255, 228, 74, 0.45);
+  color: #fff8ea;
+}
+
+.flip-back {
+  transform: rotateY(180deg);
+  background: #1a1204;
+  color: #fff;
+  border-color: #1a1204;
+}
+
+.flip-back .catch-mark {
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.scout-pin {
+  background: transparent !important;
+  border: none !important;
+}
+
+.scout-pin-face {
+  position: relative;
+  background: #ffe14a;
+  color: #1a1204;
+  border: 2px solid #1a1204;
+  box-shadow: 0 0 0 2px #fff6e4;
+  font-weight: 800;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+.scout-pin-face::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  transform: translateX(-50%);
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid #1a1204;
+}
+
+.you-pin {
+  width: 16px;
+  height: 16px;
+  background: #ffe14a;
+  border: 3px solid #1a1204;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px rgba(255, 225, 74, 0.55);
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  z-index: 10;
+  background: #f2efe9;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.dark .leaflet-container {
+  background: #140c10;
+}
+
+.dark .leaflet-container .scout-basemap {
+  filter: invert(0.92) hue-rotate(180deg) brightness(1.08) contrast(0.9) saturate(0.8);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#root .glass-card,
+#root .glass-header {
+  background: #fff !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: 2px solid #1a1204 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+}
+
+.dark #root .glass-card,
+.dark #root .glass-header {
+  background: #1c0c16 !important;
+  border-color: rgba(255, 228, 74, 0.45) !important;
+  color: #fff8ea;
+}
+
+#root .rounded-3xl,
+#root .rounded-2xl,
+#root .rounded-xl,
+#root .rounded-lg,
+#root .rounded-md,
+#root .rounded-full {
+  border-radius: 0 !important;
+}
+
+#root .bg-indigo-600,
+#root .bg-indigo-700,
+#root .bg-indigo-500,
+#root .bg-rose-600,
+#root .bg-purple-600,
+#root .bg-emerald-600 {
+  background-color: #ffe14a !important;
+  color: #1a1204 !important;
+}
+
+#root .text-indigo-600,
+#root .text-indigo-700,
+#root .text-indigo-400,
+#root .text-indigo-300 {
+  color: #1a1204;
+}
+
+.dark #root .text-indigo-600,
+.dark #root .dark\:text-indigo-300,
+.dark #root .dark\:text-indigo-400,
+.dark #root .text-indigo-300,
+.dark #root .text-indigo-400 {
+  color: #ffe14a !important;
+}
+
+.dark #root .dark\:bg-slate-950,
+.dark #root .bg-slate-950 {
+  background-color: #12060e !important;
+}
+
+.dark #root .dark\:bg-slate-900,
+.dark #root .dark\:bg-slate-900\/90,
+.dark #root .bg-slate-900 {
+  background-color: #12060e !important;
+}
+
+.dark #root .dark\:bg-slate-800,
+.dark #root .dark\:bg-slate-800\/80,
+.dark #root .dark\:bg-slate-800\/60,
+.dark #root .dark\:bg-slate-800\/40 {
+  background-color: #1c0c16 !important;
+}
+
+.text-gradient {
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  color: inherit;
+}
+
+#root .backdrop-blur,
+#root .backdrop-blur-sm,
+#root .backdrop-blur-md {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+#root .glass-card input:not([type="checkbox"]):not([type="range"]):not([type="radio"]),
+#root .glass-card select,
+#root .glass-card textarea {
+  border: 2px solid #1a1204 !important;
+  border-radius: 0 !important;
+  background: #fff6e4 !important;
+  color: #1a1204 !important;
+  box-shadow: none !important;
+}
+
+.dark #root .glass-card input:not([type="checkbox"]):not([type="range"]):not([type="radio"]),
+.dark #root .glass-card select,
+.dark #root .glass-card textarea {
+  background: #12060e !important;
+  color: #fff8ea !important;
+  border-color: rgba(255, 228, 74, 0.45) !important;
+}
+
+#root input[type="range"] {
+  accent-color: #ffe14a;
+}
+
+#root input[type="checkbox"] {
+  accent-color: #1a1204;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1a1204;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #ffe14a;
+}
